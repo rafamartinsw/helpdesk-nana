@@ -1,0 +1,52 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: rafamartinsw/helpdesk-nana:latest
+    container_name: nana_helpdesk_web
+    ports:
+      - "8080:80"
+    environment:
+      DB_HOST: db
+      DB_NAME: nana_helpdesk
+      DB_USER: nana_user
+      DB_PASS: nana_senha_123
+    depends_on:
+      - db
+    networks:
+      - nana_net
+
+  db:
+    image: mysql:8.0
+    container_name: nana_helpdesk_db
+    environment:
+      MYSQL_ROOT_PASSWORD: root_senha_123
+      MYSQL_DATABASE: nana_helpdesk
+      MYSQL_USER: nana_user
+      MYSQL_PASSWORD: nana_senha_123
+    volumes:
+      - nana_mysql_data:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - nana_net
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: nana_helpdesk_pma
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+    depends_on:
+      - db
+    networks:
+      - nana_net
+
+volumes:
+  nana_mysql_data:
+
+networks:
+  nana_net:
+    driver: bridge
