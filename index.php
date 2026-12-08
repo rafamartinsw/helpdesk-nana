@@ -37,44 +37,71 @@ $resultado = $conn->query("SELECT * FROM chamados ORDER BY id DESC");
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NANA HELPDESK // Suporte Técnico — Apto 707</title>
+    <title>NANA HELPDESK v2 // Apto 707 &amp; Jackson Hole</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: radial-gradient(circle at top, #2a0d18 0%, #110c11 65%);
-            color: #f5eef2;
+            background:
+                radial-gradient(circle at top left, rgba(225, 29, 72, 0.28), transparent 45%),
+                radial-gradient(circle at bottom right, rgba(244, 114, 182, 0.16), transparent 45%),
+                #0d090d;
+            color: #fdf2f6;
             min-height: 100vh;
             padding: 32px 18px;
         }
         .container { max-width: 960px; margin: 0 auto; }
+        .faixa-xadres {
+            height: 12px;
+            border-radius: 6px;
+            margin-bottom: 16px;
+            background-image:
+                linear-gradient(45deg, #f43f5e 25%, transparent 25%),
+                linear-gradient(-45deg, #f43f5e 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, #f43f5e 75%),
+                linear-gradient(-45deg, transparent 75%, #f43f5e 75%);
+            background-size: 16px 16px;
+            background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+            background-color: #181018;
+        }
         header {
-            border-left: 5px solid #e11d48;
-            background: rgba(25, 16, 23, 0.92);
+            border-left: 6px solid #fb7185;
+            background: rgba(24, 15, 22, 0.94);
             padding: 20px 24px;
             border-radius: 10px;
             margin-bottom: 24px;
-            border-top: 1px solid rgba(255,255,255,0.08);
-            border-right: 1px solid rgba(255,255,255,0.08);
-            border-bottom: 1px solid rgba(255,255,255,0.08);
+            border-top: 1px solid rgba(251, 113, 133, 0.25);
+            border-right: 1px solid rgba(251, 113, 133, 0.25);
+            border-bottom: 1px solid rgba(251, 113, 133, 0.25);
         }
+        .badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
         .tag {
             display: inline-block;
             background: #e11d48;
             color: #fff;
             font-size: 11px;
             font-weight: 700;
-            letter-spacing: 1.5px;
+            letter-spacing: 1.4px;
             text-transform: uppercase;
             padding: 4px 10px;
             border-radius: 4px;
-            margin-bottom: 8px;
+        }
+        .tag-hachi {
+            display: inline-block;
+            background: #fbcfe8;
+            color: #4c0519;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 4px;
         }
         h1 { font-size: 28px; color: #fff; }
-        .sub { color: #d8b4c4; margin-top: 6px; font-size: 14px; }
+        .sub { color: #f9a8d4; margin-top: 6px; font-size: 14px; }
         .card {
-            background: rgba(24, 16, 22, 0.94);
-            border: 1px solid rgba(244, 63, 94, 0.25);
+            background: rgba(22, 14, 20, 0.95);
+            border: 1px solid rgba(251, 113, 133, 0.25);
             border-radius: 10px;
             padding: 20px;
             margin-bottom: 24px;
@@ -85,8 +112,8 @@ $resultado = $conn->query("SELECT * FROM chamados ORDER BY id DESC");
             width: 100%;
             padding: 10px 12px;
             border-radius: 6px;
-            border: 1px solid #4c2a3a;
-            background: #120b10;
+            border: 1px solid #5c283d;
+            background: #12090e;
             color: #fff;
             font-size: 14px;
         }
@@ -103,26 +130,30 @@ $resultado = $conn->query("SELECT * FROM chamados ORDER BY id DESC");
         }
         button:hover { background: #be123c; }
         .chamado {
-            background: #140d13;
-            border-left: 4px solid #fb7185;
+            background: #130a10;
+            border-left: 4px solid #f43f5e;
             border-radius: 8px;
             padding: 16px;
             margin-bottom: 12px;
         }
         .topo { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
         .titulo { font-weight: 700; font-size: 16px; color: #fff; }
-        .meta { font-size: 13px; color: #e2b8c8; margin: 6px 0; }
-        .desc { font-size: 14px; color: #f3e8ee; margin-bottom: 10px; }
+        .meta { font-size: 13px; color: #f5c2d7; margin: 6px 0; }
+        .desc { font-size: 14px; color: #fdf2f6; margin-bottom: 10px; }
         .status-form { display: inline-flex; align-items: center; gap: 8px; margin: 0; }
         .status-form select, .status-form button { margin-top: 0; padding: 6px 10px; font-size: 12px; }
     </style>
 </head>
 <body>
 <div class="container">
+    <div class="faixa-xadres"></div>
     <header>
-        <span class="tag">Nana Tech Support • Apto 707</span>
-        <h1>Sistema de Chamados de Suporte Técnico</h1>
-        <p class="sub">Registro e acompanhamento de equipamentos — Blast, Trap &amp; Estúdio.</p>
+        <div class="badges">
+            <span class="tag">Blast &amp; Trap Tech // Apto 707</span>
+            <span class="tag-hachi">Strawberry &amp; Rose Edition</span>
+        </div>
+        <h1>Nana Helpdesk — Suporte Técnico</h1>
+        <p class="sub">Central de chamados para ensaios, palco e Apto 707 — pipeline CI/CD ativo no GitHub Actions.</p>
     </header>
 
     <section class="card">
@@ -131,8 +162,8 @@ $resultado = $conn->query("SELECT * FROM chamados ORDER BY id DESC");
             <input type="hidden" name="acao" value="criar">
             <div class="grid">
                 <input type="text" name="titulo" placeholder="Título do problema" required>
-                <input type="text" name="setor" placeholder="Solicitante / Setor (ex: Hachi - Recepção)" required>
-                <input type="text" name="equipamento" placeholder="Equipamento (ex: Impressora, PC, Mixer)" required>
+                <input type="text" name="setor" placeholder="Solicitante / Setor (ex: Hachi - Apto 707)" required>
+                <input type="text" name="equipamento" placeholder="Equipamento (ex: Amplificador, PC, Mixer)" required>
             </div>
             <textarea name="descricao" placeholder="Descreva o defeito do equipamento..." required></textarea>
             <button type="submit">Registrar Chamado</button>
